@@ -28,3 +28,29 @@ echo "<h1>Apache Running Inside Docker Container</h1>" > /var/www/html/index.htm
 
 ### Access in Browser
 http://localhost:8080
+
+# Architecture Diagram
+
+```text
++----------------------+
+|  Windows Browser     |
+|  http://localhost    |
++----------+-----------+
+           |
+           | Port 8080
+           |
++----------v-----------+
+|     WSL2 Ubuntu      |
+|    Docker Engine     |
++----------+-----------+
+           |
+           | Docker Port Mapping
+           | 8080 ---> 80
+           |
++----------v-----------+
+|   Ubuntu Container   |
+|                      |
+|   Apache Server      |
+|      Port 80         |
++----------------------+
+```
